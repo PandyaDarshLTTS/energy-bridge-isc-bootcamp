@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - modules/**
+      - integrated-supply-chain-training-main/modules/**
   workflow_dispatch:
     inputs:
       environment:
@@ -20,6 +20,9 @@ jobs:
   build-modules:
     name: Build & Deploy
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrated-supply-chain-training-main
     container:
       image: cognite/toolkit:0.8.191 # Make sure the toolkit version matches the version in cdf.toml
     strategy:
@@ -49,6 +52,6 @@ jobs:
       - name: Verify and Update Toolkit Authorization
         run: yes | cdf auth verify
       - name: Build Toolkit Configurations
-        run: cdf build --env=${{ matrix.environment }}
+        run: cdf build --config-yaml config.${{ matrix.environment }}.yaml
       - name: Deploy Toolkit Configurations
         run: cdf deploy
