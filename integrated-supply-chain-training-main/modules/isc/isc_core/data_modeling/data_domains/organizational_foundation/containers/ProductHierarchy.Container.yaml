@@ -1,0 +1,193 @@
+space: {{ isc_OrganizationalFoundationSchemaSpace }}
+externalId: ProductHierarchy
+name: ProductHierarchy
+description: Shared storage for the product classification hierarchy.
+usedFor: node
+properties:
+  sourceCreatedUser:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Source Created User
+    description: User that created this node in the source system.
+  sourceUpdatedUser:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Source Updated User
+    description: User that last updated this node in the source system.
+  name:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: false
+    name: Name
+    description: Human-readable name for this product hierarchy node.
+  description:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Description
+    description: Description of this product hierarchy node.
+  tags:
+    type:
+      list: true
+      maxListSize: 1000
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Tags
+    description: Text-based labels for generic use.
+  aliases:
+    type:
+      list: true
+      maxListSize: 1000
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Aliases
+    description: Alternative names for this product hierarchy node.
+  sourceId:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Source ID
+    description: Identifier from the upstream source system.
+  sourceContext:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Source Context
+    description: Source system or context for this node.
+  sourceCreatedTime:
+    type:
+      list: false
+      type: timestamp
+    nullable: true
+    name: Source Created Time
+    description: Timestamp when the node was created in the source system.
+  sourceUpdatedTime:
+    type:
+      list: false
+      type: timestamp
+    nullable: true
+    name: Source Updated Time
+    description: Timestamp when the node was last updated in the source system.
+  parent:
+    type:
+      list: false
+      type: direct
+    nullable: true
+    name: Parent
+    description: Parent node in the product classification hierarchy.
+  root:
+    type:
+      list: false
+      type: direct
+    nullable: true
+    name: Root
+    description: Top-level node in this hierarchy branch.
+  path:
+    type:
+      list: true
+      maxListSize: 100
+      type: direct
+    nullable: true
+    name: Path
+    description: Ordered ancestors of this node, starting with the root.
+  pathLastUpdatedTime:
+    type:
+      list: false
+      type: timestamp
+    nullable: true
+    name: Path Last Updated Time
+    description: Last time the hierarchy path was updated.
+  declaredType:
+    type:
+      list: false
+      type: direct
+    nullable: true
+    name: Declared Type
+    description: Concrete view type for this instance.
+  hierarchyCode:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Hierarchy Code
+    description: Short unique code from the source system.
+  hierarchyDepth:
+    type:
+      list: false
+      type: int64
+    nullable: true
+    name: Hierarchy Depth
+    description: Zero-based depth in the tree.
+  productHierarchyCode:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Product Hierarchy Code
+    description: Full concatenated hierarchy code for this node.
+  productFamilyCode:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Product Family Code
+    description: Denormalized product family code inherited from an ancestor.
+  productGroupCode:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Product Group Code
+    description: Denormalized product group code inherited from an ancestor.
+  productSubGroupCode:
+    type:
+      list: false
+      collation: ucs_basic
+      type: text
+    nullable: true
+    name: Product Sub-Group Code
+    description: Denormalized product sub-group code inherited from an ancestor.
+  businessHierarchy:
+    type:
+      list: false
+      type: direct
+    nullable: true
+    name: Business Hierarchy
+    description: Organizational unit accountable for this product classification.
+  materials:
+    type:
+      list: true
+      maxListSize: 1000
+      type: direct
+    nullable: true
+    name: Materials
+    description: Materials classified under this product hierarchy node.
+  isActive:
+    type:
+      list: false
+      type: boolean
+    nullable: true
+    name: Is Active
+    description: Whether this hierarchy node is currently active.
+indexes: {}
+constraints: {}
